@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Tip Calculator</title>
+
+    <!-- Link the CSS file -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- The comment above is optional but good practice -->
+</head>
+<body>
+     <div class="calculator-container">
+
+        <!-- Section for all user inputs -->
+        <div class="input-section">
+
+            <!-- Bill Amount Input Group -->
+            <div class="form-control">
+                <!-- Label for the bill input -->
+                <!-- The 'for' attribute links this label to the input with id="bill" -->
+                <label for="bill">Bill</label>
+                <!-- Input field for the bill amount -->
+                <!-- type="number" suggests numeric input -->
+                <!-- id="bill" uniquely identifies this input and links it to the label -->
+                <!-- class="input-field" can be used for common input styling -->
+                <!-- placeholder="0" shows a hint before user input -->
+                <input type="number" id="bill" class="input-field" placeholder="0" min="0">
+            </div>
+            <!-- End of Bill Amount Input Group -->
+               <div class="form-control">
+                <!-- Using <p> as a descriptive label for the group -->
+                <p>Select Tip %</p>
+                <!-- Container specifically for the tip buttons, useful for layout -->
+                <div class="tip-buttons-container">
+                    <!-- Button for 5% tip -->
+                    <!-- type="button" prevents default form submission behavior -->
+                    <!-- class="tip-percent-btn" for easy selection via CSS/JS -->
+                    <!-- value="5" stores the numeric percentage -->
+                    <button type="button" class="tip-percent-btn" data-tip="5">5%</button>
+
+                    <!-- Button for 10% tip -->
+                    <button type="button" class="tip-percent-btn" data-tip="10">10%</button>
+
+                    <!-- Button for 15% tip -->
+                    <button type="button" class="tip-percent-btn" data-tip="15">15%</button>
+
+                    <!-- Button for 25% tip -->
+                    <button type="button" class="tip-percent-btn" data-tip="25">25%</button>
+
+                    <!-- Button for 50% tip -->
+                    <button type="button" class="tip-percent-btn" data-tip="50">50%</button>
+
+                    <!-- Custom tip input will go here (next task) -->
+
+                    <input type="number" id="custom-tip" class="input-field" placeholder="Custom" min="0">
+                </div>
+                 
+            </div>
+             <div class="form-control">
+                <label for="num-people">Number of People</label>
+                <input type="number" id="number-people" class="input-field" placeholder="1" min="1">
+            </div>
+            </div>
+
+            <!-- Tip selection and People input will go here later -->
+
+        </div>
+        <!-- End of input-section -->
+        <div class="output-section">
+            <!-- Result display elements will go here -->
+            <p>Results will appear here.</p> <!-- Temporary placeholder -->
+              <div class="result-line">
+                <!-- Left side: Labels -->
+                <div class="result-label">
+                    <p>Tip Amount</p>
+                    <span>/ person</span>
+                </div>
+                <!-- Right side: Calculated Value -->
+                <!-- The 'id' is crucial for JavaScript to update this value -->
+                <div class="result-value">
+                    <span id="tip-amount-display">$0.00</span>
+                </div>
+            </div>
+         <div class="result-line">
+                 <!-- Left side: Labels -->
+                 <div class="result-label">
+                    <p>Total</p>
+                    <span>/ person</span>
+                </div>
+                <!-- Right side: Calculated Value -->
+                <!-- The 'id' is crucial for JavaScript to update this value -->
+                <div class="result-value">
+                    <span id="total-amount-display">$0.00</span>
+                </div>
+         </div>
+         <button type="button" id="reset-button"class="reset-btn">RESET</button>
+        <!-- Output/Results section will go here later -->
+
+    </div>
+    <!-- End of calculator-container -->
+    <!-- Link to JavaScript will go here later -->
+      <script src="script.js" defer></script> 
+</body>
+</html> 

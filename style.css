@@ -1,0 +1,289 @@
+/* Basic styling for the entire page */
+body {
+    background-color: #E0F7FA; /* A light cyan, as set before */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, 
+                 "Helvetica Neue", Arial, sans-serif;
+    color: #4B5A6A;            /* Default text color for the page */
+    line-height: 1.6;          /* Improves general readability */
+    margin: 0;                 /* Reset default browser margin on body */
+}
+
+/* Styling for the main calculator container */
+.calculator-container {
+    background-color: #FFFFFF;  /* White background */
+    padding: 32px;              /* Internal spacing */
+    border-radius: 15px;        /* Rounded corners */
+    
+    /* Width and Centering */
+    max-width: 800px;           /* Max width */
+    width: 90%;                 /* Responsive width */
+    margin: 50px auto;          /* Centering */
+
+    /* Visual Polish */
+    box-shadow: 0 15px 30px rgba(0, 71, 75, 0.15); 
+
+    box-sizing: border-box; 
+
+    /* Flexbox Layout properties */
+    display: flex; 
+    flex-direction: row; 
+    gap: 30px; 
+    /* align-items: stretch; */ /* Default behavior for flex items, making them equal height */
+}
+
+/* Styling for input and output sections as flex items */
+.input-section,
+.output-section {
+    flex: 1; /* Both sections will share the available space equally */
+}
+
+/* Styling for all input fields */
+.input-field {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 0 0 16px 0; 
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem; 
+    background-color: #fff;
+    box-sizing: border-box; 
+}
+
+/* Styling for labels associated with input fields and descriptive paragraphs */
+label,
+.form-control > p {
+    display: block;        
+    font-size: 0.9rem;     
+    font-weight: 600;      
+    color: #4B5A6A;        
+    margin-bottom: 6px;    
+}
+
+/* NEW: Styling for the container of tip buttons and custom input */
+.tip-buttons-container {
+    display: grid;                      /* Make this a grid container */
+    grid-template-columns: repeat(3, 1fr); /* Create 3 equal-width columns */
+                                        /* With 6 items (5 buttons, 1 input), this forms 2 rows */
+    gap: 10px;                          /* 10px space between buttons/input horizontally and vertically */
+    margin-bottom: 16px;                /* Space after the button grid, before the next form-control */
+}
+
+/* Styling for the tip percentage buttons */
+.tip-percent-btn {
+    padding: 10px;             
+    /* width: 100%; */ /* This will now apply to 100% of its grid cell width, which is good */           
+    background-color: #00474B; 
+    color: #FFF;               
+    border: none;              
+    border-radius: 4px;        
+    font-size: 1.1rem;         
+    font-weight: 700;          
+    text-align: center;        
+    cursor: pointer;           
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; 
+}
+
+/* Specific styling for the custom tip input */
+/* It already has .input-field class for most styles */
+/* If it needs specific grid placement (e.g., span columns), you'd add it here */
+
+
+.tip-percent-btn:hover {
+    background-color: #26C2AD; 
+    color: #00474B;           
+}
+
+.tip-percent-btn.active {
+    background-color: #9FE8DF; 
+    color: #00474B;           
+}
+
+/* Styling for the output display section */
+.output-section  {
+    background-color: #00474B; 
+    padding: 30px 25px;        
+    border-radius: 8px;        
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    gap: 20px; 
+}
+
+/* NEW: Styling for each line of result using Flexbox */
+.result-line {
+    display: flex;                /* Make each result line a flex container */
+    justify-content: space-between; /* Push label to left, value to right */
+    align-items: center;          /* Vertically align items in the center */
+    /* gap: 10px; */              /* Optional: if you want a fixed gap instead of space-between spreading them fully */
+}
+
+/* Styling for the labels within the result lines */
+/* .result-label remains a block for its internal <p> and <span> */
+.result-label p {
+    color: #FFFFFF;             
+    font-size: 0.9rem;          
+    margin: 0;                  
+    font-weight: 600;           
+}
+
+.result-label span { /* e.g., "/ person" */
+    color: #7FA8A9;             
+    font-size: 0.8rem;          
+    display: block; /* Keep this to stack "/ person" under the main label part */            
+}
+
+/* Styling for the actual calculated values */
+/* .result-value contains the span#id */
+.result-value span { 
+    color: #26C2AD;             
+    font-size: 2.2rem;          
+    font-weight: 700;           
+    /* display: block; */ /* No longer strictly needed as parent .result-value is a flex item */
+                         /* text-align: right will still apply to the text content within the span */
+    text-align: right;          
+}
+
+.reset-btn {
+    width: 100%;                
+    padding: 12px;              
+    background-color: #26C2AD;  
+    color: #00474B;             
+    border: none;               
+    border-radius: 4px;         
+    font-size: 1.1rem;          
+    font-weight: 700;           
+    text-transform: uppercase;  
+    text-align: center;         
+    cursor: pointer;            
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out; 
+}
+
+.reset-btn:hover {
+    background-color: #9FE8DF;  
+    color: #00474B;             
+}
+
+.reset-btn:active {
+    background-color: #00474B;  
+    color: #9FE8DF;             
+}
+.output-section p {
+    color: white
+   
+}
+/* Style for input fields when they fail validation */
+.input-field-group input.error { /* Be specific to avoid styling other things */
+  border-color: #E17457; /* A reddish error color */
+  /* You might add other styles, like a thicker border or subtle background */
+  border-width: 2px;
+}
+@media screen and (max-width: 600px) {
+     body {
+    background-color: lightcoral;  /* Test: Body will turn lightcoral on screens <= 600px */
+  }
+  /* style.css */
+
+/* ... (all your existing CSS rules for body, containers, inputs, buttons, etc.) ... */
+
+/* =========================================== */
+/*           Media Queries (Responsive Design) */
+/* =========================================== */
+
+/* Styles for screens with a maximum width of 600px (e.g., smaller tablets and mobile phones) */
+@media screen and (max-width: 600px) {
+
+  /* 1. Adjust Main Container Layout */
+  /* If your main calculator container (.calculator-container or similar)
+     uses Flexbox to lay out an input section and an output section side-by-side (flex-direction: row),
+     you'll likely want to stack them vertically on smaller screens. */
+  .calculator-container { /* Replace with your main container's selector */
+    flex-direction: column; /* Change from 'row' to 'column' */
+    /* If you used CSS Grid for the main layout, you might change grid-template-columns:
+       For example, from: grid-template-columns: 1fr 1fr;
+       To: grid-template-columns: 1fr;
+       Or, if you used grid-template-areas, you'd redefine the areas for a single column layout.
+    */
+    align-items: stretch; /* Ensures flex items stretch to fill the container width if not already full width */
+    padding: 20px;        /* You might want to adjust overall padding for smaller screens */
+  }
+
+  /* 2. Adjust Widths of Input/Output Sections */
+  /* Once stacked, the input and output sections should likely take up the full width. */
+  .inputs-section,
+  .outputs-section { /* Replace with your input and output section selectors */
+    width: 100%;     /* Makes each section take the full available width of the parent */
+    /* If they are direct flex children of .calculator-container, you might also use flex-basis: 100%; */
+    margin-left: 0;  /* Reset any horizontal margins if they were used for side-by-side layout */
+    margin-right: 0;
+    margin-bottom: 25px; /* Add some space between the stacked sections */
+    /* Consider if their internal padding also needs adjustment */
+    /* padding: 15px; */
+  }
+
+  /* Ensure the last stacked section doesn't have unnecessary bottom margin */
+  .outputs-section { /* Or your last section */
+    margin-bottom: 0;
+  }
+
+  /* 3. Modify Font Sizes for Better Readability */
+  /* Text that looks good on a desktop might be too large or too small on mobile.
+     Adjust font sizes for key elements. These are examples; adjust as needed. */
+
+  /* If you set a base font-size on body or html and used rem units,
+     adjusting it here can scale down many elements proportionally.
+  html {
+    font-size: 14px; // Example: if your base was 16px
+  }
+  */
+
+  label {
+    font-size: 0.9rem; /* Example: make labels slightly smaller or adjust to fit */
+    /* You might also need to adjust margin-bottom for labels if spacing is an issue */
+    /* margin-bottom: 4px; */
+  }
+
+  input[type="number"],
+  .tip-percent-btn, /* For your predefined tip buttons */
+  #reset-button {   /* For the reset button */
+    font-size: 1rem;   /* Ensure interactive elements have readable text */
+    padding: 10px;     /* Adjust padding for better tap targets */
+  }
+
+  /* Specifically for the result display values */
+  .result-value, /* A generic class you might have for $0.00 areas */
+  #tip-amount-display, /* Or use specific IDs */
+  #total-amount-display {
+    font-size: 1.5rem; /* Adjust for readability. May need to be smaller if values get long */
+    /* Consider line-height if text wraps */
+    /* line-height: 1.2; */
+  }
+
+  /* 4. Adjust Padding and Margins for Spacing and Tap Targets */
+  /* In addition to the main container and sections, individual elements might need tweaking. */
+
+  .input-group { /* If you group label + input, e.g., for Bill, Custom Tip, People */
+    margin-bottom: 15px; /* Adjust vertical spacing between input groups */
+  }
+
+  /* Removed empty ruleset for .tip-selection-area .tip-percent-btn */
+
+  /* If your output section has specific styling for the "per person" text labels */
+  .output-label { /* e.g., for "Tip Amount / person" text itself */
+    font-size: 0.85rem;
+  }
+  .calculator-container { /* IMPORTANT: Replace '.calculator-container' with YOUR actual selector */
+    flex-direction: column;
+  }
+}
+input[type="number"]:focus,
+.tip-percent-btn:focus,
+#custom-tip-input:focus,
+#reset-button:focus {
+  outline: 2px solid dodgerblue; /* A clear outline */
+  /* Or, a box-shadow can be effective: */
+  /* box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.6); */
+  /* Or change background/border */
+  /* background-color: #e0f0ff; */
+  /* border-color: #0056b3; */
+}
+}
